@@ -1,0 +1,93 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\css\\style_Combinations.css",
+      "PackagePath": "staticwebassets\\css\\style_Combinations.css"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\css\\style_Game.css",
+      "PackagePath": "staticwebassets\\css\\style_Game.css"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\css\\style_Home.css",
+      "PackagePath": "staticwebassets\\css\\style_Home.css"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\css\\style_Modalwindow.css",
+      "PackagePath": "staticwebassets\\css\\style_Modalwindow.css"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\css\\style_Rule.css",
+      "PackagePath": "staticwebassets\\css\\style_Rule.css"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\background.jpg",
+      "PackagePath": "staticwebassets\\images\\background.jpg"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\flush.png",
+      "PackagePath": "staticwebassets\\images\\flush.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\four_kind.png",
+      "PackagePath": "staticwebassets\\images\\four_kind.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\full_house.png",
+      "PackagePath": "staticwebassets\\images\\full_house.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\high_card.png",
+      "PackagePath": "staticwebassets\\images\\high_card.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\pair.png",
+      "PackagePath": "staticwebassets\\images\\pair.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\royal_flush.png",
+      "PackagePath": "staticwebassets\\images\\royal_flush.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\straight.png",
+      "PackagePath": "staticwebassets\\images\\straight.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\straight_flush.png",
+      "PackagePath": "staticwebassets\\images\\straight_flush.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\tree_kind.png",
+      "PackagePath": "staticwebassets\\images\\tree_kind.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\images\\two_pair.png",
+      "PackagePath": "staticwebassets\\images\\two_pair.png"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\js\\game.js",
+      "PackagePath": "staticwebassets\\js\\game.js"
+    },
+    {
+      "Id": "C:\\Users\\fabis\\Desktop\\Diplom\\PokerGame\\wwwroot\\js\\home.js",
+      "PackagePath": "staticwebassets\\js\\home.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.PokerGame.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.PokerGame.props",
+      "PackagePath": "build\\PokerGame.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.PokerGame.props",
+      "PackagePath": "buildMultiTargeting\\PokerGame.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.PokerGame.props",
+      "PackagePath": "buildTransitive\\PokerGame.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

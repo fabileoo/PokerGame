@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Poker Game";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/style_Home.css">
+    <link rel="stylesheet" href="~/css/style_Modalwindow.css">  
+</head>
+<body>
+    <div class="button-container">
+        <!-- Кнопка для открытия модального окна -->
+        <a class="start-button" href="#" onclick="openModal()">New Game</a>
+        <a class="rules-button" href="@Url.Action("Rules", "Home")">Game Rules</a>
+        <a class="combinations-button" href="@Url.Action("Combinations", "Home")">Poker Hands</a>
+    </div>
+
+    <!-- Модальное окно для ввода данных -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Start New Game</h2>
+            </div>
+            <div class="modal-body">
+                <form id="gameForm" method="post" action="/Game/StartGame">
+                    <label for="playerName">Enter your name:</label>
+                    <input type="text" id="playerName" name="playerName" required>
+
+                    <label for="numPlayers">Number of players (2-6):</label>
+                    <select id="numPlayers" name="numPlayers" required>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+
+                    <label for="stackAmount">Choose stack amount:</label>
+                    <select id="stackAmount" name="stackAmount" required>
+                        <option value="1000">1000</option>
+                        <option value="2000">2000</option>
+                        <option value="5000">5000</option>
+                        <option value="10000">10000</option>
+                    </select>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <!-- Кнопка для запуска игры -->
+                <button type="submit" form="gameForm">Start Game</button>
+            </div>
+        </div>
+    </div>
+    <script src="~/js/home.js"></script>
+</body>
+</html>

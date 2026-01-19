@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Poker Hands";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/style_Combinations.css">
+</head>
+<body>
+    <div class="hands-container">
+        <h1>Poker Hands</h1>
+        <p>Описание покерных комбинаций:</p>
+        <ul>
+            <li>
+                <img src="/images/royal_flush.png" alt="Royal Flush">
+                Royal Flush
+            </li>
+            <li>
+                <img src="/images/straight_flush.png" alt="Straight Flush">
+                Straight Flush
+            </li>
+            <li>
+                <img src="/images/four_kind.png" alt="Four of a Kind">
+                Four of a Kind
+            </li>
+            <li>
+                <img src="/images/full_house.png" alt="Full House">
+                Full House
+            </li>
+            <li>
+                <img src="/images/flush.png" alt="Flush">
+                Flush
+            </li>
+            <li>
+                <img src="/images/straight.png" alt="Straight">
+                Straight
+            </li>
+            <li>
+                <img src="/images/tree_kind.png" alt="Three of a Kind">
+                Three of a Kind
+            </li>
+            <li>
+                <img src="/images/two_pair.png" alt="Two Pair">
+                Two Pair
+            </li>
+            <li>
+                <img src="/images/pair.png" alt="One Pair">
+                One Pair
+            </li>
+            <li>
+                <img src="/images/high_card.png" alt="High Card">
+                High Card
+            </li>
+        </ul>
+        <a href="@Url.Action("Index", "Home")" class="back-button">Back</a>
+    </div>
+</body>
+</html>

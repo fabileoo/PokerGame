@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Game Rules";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/style_Rule.css">
+</head>
+<body>
+    <div class="rules-container">
+        <h1>Rules of Poker</h1>
+        
+        <ul>
+            <li>Objective of the game:
+                <div class="subtext">
+                    The basic rule of Texas Hold'em is to assemble the strongest combination of cards using your two covered
+                    cards and the five common cards on the table. The game includes stages of dealing, at each of which participants can bet,
+                    raise, support or discard cards in an effort to win the pot.
+                </div>
+            </li>
+
+            <li>How the game is played:
+                <div class="subtext">
+                    Before the cards are dealt, the two players to the left of the dealer make so-called blinds - mandatory bets
+                    in each draw. The opponent sitting to the left of the dealer bets half the size of the mandatory bet - the small blind.
+                    The next person makes a full bet - the big blind. After the blinds in poker have been placed, the pocket cards are dealt, 
+                    and the dealing begins. This round is called the preliminary round. The player sitting to the left of the big blind is the 
+                    first to trade. Each player has the option to bet, raise, or fold, aiming to match the highest bet to proceed to the next round.
+                    As the cards are revealed on the table, betting rounds occur until all 5 community cards are visible, after which the players 
+                    reveal their best hand to determine the winner.
+                </div>
+            </li>
+
+            <li>Main stages of distribution:
+                <div class="subtext">
+                    Blinds - betting blinds <br>
+                    Deal - 2 cards are dealt to each player<br>
+                    Pre-round (Pre-flop) - initial betting round based on only the player's hand<br>
+                    Flop - 3 community cards dealt, followed by betting<br>
+                    Turn - a 4th community card dealt, followed by betting<br>
+                    River - a 5th community card dealt, followed by betting<br>
+                    Showdown - players reveal their hands, and the best hand wins the pot.
+                </div>
+            </li>
+        </ul>
+        <a href="@Url.Action("Index", "Home")" class="back-button">Back </a>
+    </div>
+</body>
+</html>

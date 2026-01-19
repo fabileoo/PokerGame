@@ -1,0 +1,77 @@
+
+/* Общий стиль для страницы */
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-image: url('/images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    color: #f4f4f4;
+    text-align: center;
+    }
+
+/* Контейнер для текста и оформления */
+.hands-container {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 700px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+/* Стиль заголовка */
+h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #f2b632;
+    }
+
+/* Стиль текста */
+p {
+    font-size: 18px;
+    margin-bottom: 20px;
+    }
+
+/* Список комбинаций */
+ul {
+    text-align: left;
+    list-style: none;
+    padding: 0;
+    }
+
+ul li {
+    font-size: 20px;
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+ul li img {
+    width: 150px; /* Размер картинки */
+    height: 50px;
+    margin-right: 20px; /* Отступ между картинкой и текстом */
+    border-radius: 5px;
+    }
+
+/* Кнопка возврата */
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 30px;
+    background-color: #f2b632;
+    color: #333;
+    font-size: 18px;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+.back-button:hover {
+    background-color: #e0a620;
+    transform: scale(1.05);
+    }

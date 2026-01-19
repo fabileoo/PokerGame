@@ -1,0 +1,279 @@
+@model PokerGame.Models.Game
+
+@{
+    ViewData["Title"] = "Poker Game - Current Round";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/style_Home.css">
+    <link rel="stylesheet" href="~/css/style_Game.css">
+</head>
+<body>
+   <div class="log-container">
+        <h3>Game Log</h3>
+        <div id="gameLog" class="log-content">
+            <!-- Логи будут добавляться сюда через JavaScript -->
+        </div>
+    </div>
+
+    <div class="table-container">
+        <!-- Карты на столе -->
+        <div class="community-cards">
+            @if (Model.Dealer.CommunityCards.Any())
+            {
+                @foreach (var card in Model.Dealer.CommunityCards)
+                {
+                    <span class="card">@card.ToString()</span>
+                }
+            }
+            else
+            {
+                <span>No community cards dealt yet.</span>
+            }
+        </div>
+
+        <!-- Пот -->
+        <div class="game-pot">
+            Pot: @Model.Pot
+        </div>
+
+        <!-- Игроки вокруг стола -->
+        @for (int i = 0; i < Model.Players.Count; i++)
+        {
+            int playerCount = Model.Players.Count;
+            double angle = (2 * Math.PI / playerCount) * i; // Радианы
+            double radius = 300; // Радиус круга
+
+            double x = Math.Cos(angle) * radius;
+            double y = Math.Sin(angle) * radius;
+
+            var player = Model.Players[i];
+
+            <div class="player" 
+                data-player="@player.Name"
+                style="left: calc(50% + @(x.ToString("F0"))px); 
+                        top: calc(50% + @(y.ToString("F0"))px);">
+                <span class="player-name @(player.IsUser ? "user-player" : "")">
+                    @player.Name
+                </span>
+                <div class="player-stats">
+                    Chips: @player.Chips<br>
+                    Bet: @player.CurrentBet<br>
+                    @(player.IsFolded ? "<span style='color: red;'>Folded</span>" : "")
+                </div>
+                
+                <!-- Карты игрока -->
+                @if (!player.IsFolded)
+                {
+                    <div class="player-hand">
+                        @if (player.IsUser)
+                        {
+                            @foreach (var card in player.Hand)
+                            {
+                                <span class="card">@card.ToString()</span>
+                            }
+                        }
+                        else
+                        {
+                            <span>Hidden</span>
+                        }
+                    </div>
+                }
+
+                @if (!player.IsFolded)
+                {
+                    <div class="action-buttons">
+                        <button data-action="call">Call</button>
+                        <button data-action="raise">Raise</button>
+                        <button data-action="fold">Fold</button>
+                        <button data-action="check">Check</button>
+                        <button data-action="allin">All-In</button>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Кнопки управления игрой -->
+    <div class="game-controls">
+        <button onclick="window.location.href='@Url.Action("Index", "Home")'">Back to Home</button>
+        <button id="startRoundButton">Start Round</button>
+    </div>
+
+    <script> 
+        function addLogMessage(message) {
+            const logContainer = document.getElementById("gameLog");
+            const messageElem = document.createElement("p");
+            messageElem.innerText = message;
+            logContainer.appendChild(messageElem);
+
+            // Автопрокрутка вниз при добавлении нового сообщения
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        // Глобальное определение playerAction
+        function playerAction(playerName, action) {
+            let amount = 0;
+            if (action === 'raise') {
+                amount = parseInt(prompt("Enter raise amount:"));
+                if (isNaN(amount) || amount <= 0) {
+                    alert("Invalid raise amount");
+                    return;
+                }
+            }
+
+            console.log(`Player action: ${action}`, { playerName, amount });
+
+            fetch('@Url.Action("PlayerAction", "Game")', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    PlayerName: playerName,
+                    Action: action,
+                    Amount: amount || 0
+                })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log("Player action processed:", data);
+                updateGameState(data); // Обновляем состояние игры
+            })
+            .catch(error => console.error("Error processing player action:", error));
+            location.reload();
+        }
+
+        function updateGameState(gameState) {
+            // Обновляем состояние игры с полученными данными от сервера
+            if (!gameState) {
+                console.error("No game state data received.");
+                return;
+            }
+            console.log("Получены данные от сервера:", gameState);
+            // Обновляем логи
+            const logContainer = document.getElementById("gameLog");
+            logContainer.innerHTML = '';
+            if (gameState.Logs && Array.isArray(gameState.Logs)) {
+                gameState.Logs.forEach(log => {
+                    const logElem = document.createElement('p');
+                    logElem.innerText = log;
+                    logContainer.appendChild(logElem);
+                });
+                logContainer.scrollTop = logContainer.scrollHeight; // Автопрокрутка вниз
+            }
+
+            // Обновляем банк
+            document.querySelector('.game-pot').innerText = `Pot: ${gameState.Pot}`;
+
+            // Обновляем карты на столе
+            const communityCardsContainer = document.querySelector('.community-cards');
+            communityCardsContainer.innerHTML = '';
+            if (gameState.CommunityCards && Array.isArray(gameState.CommunityCards)) {
+                gameState.CommunityCards.forEach(card => {
+                    const cardElem = document.createElement('span');
+                    cardElem.classList.add('card');
+                    cardElem.innerText = card;
+                    communityCardsContainer.appendChild(cardElem);
+                });
+            } else {
+                communityCardsContainer.innerText = 'No community cards dealt yet.';
+            }
+
+            // Обновляем данные игроков
+            if (gameState.Players && Array.isArray(gameState.Players)) {
+                gameState.Players.forEach(player => {
+                    const playerElem = document.querySelector(`.player[data-player="${player.Name}"]`);
+                    if (playerElem) {
+                        playerElem.querySelector('.player-stats').innerHTML = `
+                            Chips: ${player.Chips}<br>
+                            Bet: ${player.CurrentBet}<br>
+                            ${player.IsFolded ? "<span style='color: red;'>Folded</span>" : ""}
+                        `;
+
+                        // Обновляем карты игрока
+                        const handElem = playerElem.querySelector('.player-hand');
+                        handElem.innerHTML = '';
+                        if (player.Hand && Array.isArray(player.Hand)) {
+                            player.Hand.forEach(card => {
+                                const cardElem = document.createElement('span');
+                                cardElem.classList.add('card');
+                                cardElem.innerText = card;
+                                handElem.appendChild(cardElem);
+                            });
+                        } else {
+                            handElem.innerText = 'Hidden';
+                        }
+                    }
+                });
+            } else {
+                console.error("Invalid or missing Players data in gameState.");
+            }
+
+            // Если этап завершен, запускаем следующий
+            if (gameState.RoundComplete) {
+                console.log("Round complete. Advancing to the next stage...");
+                fetch('@Url.Action("StartRound", "Game")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(nextStageData => {
+                    console.log("Next stage started:", nextStageData);
+                    updateGameState(nextStageData); // Обновляем состояние игры с новыми данными
+                })
+                .catch(error => console.error("Error advancing to the next stage:", error));
+            }
+        }
+
+        // Старт раунда
+        document.addEventListener("DOMContentLoaded", () => {
+            // Инициализация кнопок действий
+            document.querySelectorAll('.action-buttons button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const action = e.target.getAttribute('data-action');
+                    const playerName = e.target.closest('.player').getAttribute('data-player');
+                    playerAction(playerName, action);
+                });
+            });
+
+            // Функция для старта раунда
+            document.getElementById("startRoundButton").addEventListener("click", () => {
+                console.log("Starting round...");
+                fetch('@Url.Action("StartRound", "Game")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log("Round started successfully:", data);
+                    updateGameState(data); // Обновляем состояние игры с новыми данными
+                })
+                .catch(error => {
+                    console.error("Error starting round:", error);
+                });
+                location.reload();
+            });
+        });
+    </script> 
+</body>
+</html>

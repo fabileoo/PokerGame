@@ -1,0 +1,6 @@
+@PokerGame_HostAddress = http://localhost:5105
+
+GET {{PokerGame_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

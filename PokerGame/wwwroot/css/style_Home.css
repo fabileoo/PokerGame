@@ -1,0 +1,39 @@
+
+body, html {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-image: url('/images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.start-button, .rules-button, .combinations-button {
+    padding: 20px 40px;
+    font-size: 24px;
+    color: white;
+    background-color: rgba(76, 175, 80, 0.8);
+    border: 2px solid black;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.start-button:hover, .rules-button:hover, .combinations-button:hover {
+    background-color: rgba(69, 160, 73, 0.8);
+    transform: scale(1.05);
+}
